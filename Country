@@ -1,0 +1,76 @@
+# Kaleb DeLaughter-Fowler
+# CIS 261
+# Country
+def display_menu():
+    print("\nCountry Dictionary Program")
+    print("--------------------------")
+    print("list - View a country")
+    print("add  - Add a country")
+    print("del  - Delete a country")
+    print("exit - Exit the program")
+
+
+def create_country_dictionary():
+    return {
+        "US": "United States",
+        "CA": "Canada",
+        "MX": "Mexico"
+    }
+
+
+def view_country(countries):
+    print("\nAvailable country keys:")
+    for key in countries:
+        print(key)
+
+    user_key = input("Enter a country key: ").upper()
+
+    if user_key in countries:
+        print(f"Country: {countries[user_key]}")
+    else:
+        print("Invalid country key.")
+
+
+def add_country(countries):
+    key = input("Enter new country key: ").upper()
+
+    if key in countries:
+        print("That key already exists.")
+        return
+
+    name = input("Enter country name: ")
+    countries[key] = name
+    print("Country added successfully.")
+
+
+def delete_country(countries):
+    key = input("Enter country key to delete: ").upper()
+
+    if key in countries:
+        del countries[key]
+        print("Country deleted successfully.")
+    else:
+        print("Invalid country key.")
+
+
+def main():
+    countries = create_country_dictionary()
+
+    while True:
+        display_menu()
+        command = input("Enter command: ").lower()
+
+        if command == "list":
+            view_country(countries)
+        elif command == "add":
+            add_country(countries)
+        elif command == "del":
+            delete_country(countries)
+        elif command == "exit":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid command. Please try again.")
+
+
+main()
